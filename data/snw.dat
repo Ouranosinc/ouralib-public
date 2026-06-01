@@ -1,0 +1,32 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='I5'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ snw; I5; 1.0;
+              units = kg m-2;
+              _FillValue = 1.e+20; 5;
+              long_name = Surface Snow Amount;
+              standard_name = surface_snow_amount;
+              realm = land;
+              cell_measures = area: areacella;  ]"
+
+formule=''
+nb_note=3
+note1="Valide ssi snc > 0.0 sur la portion land de la tuile fournie par sftlf."
+note2="La variable snw ne tient pas compte de la neige sur la canopee."
+note3="Certains points, souvent adjacents a des points de glacier, developpent des couverts de neige permanents ou semi-permanents irrealistes et tres eleves. Ces points doivent etre retires des analyses."
+cell_method='area: mean where land time: point'
+time_info="Variable instantanee"
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_i5_grid=1
+outcfg_i5_levels=1
+outcfg_i5_steps=1
+name_convention_project='CMIP5 CORDEX'

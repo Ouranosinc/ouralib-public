@@ -1,0 +1,27 @@
+ouralib_intro='V1.5'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='ECTP'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ ct; ECTP; 0.01;
+              units = Pa;
+              _FillValue = 1.e+20; 5;
+              long_name = Air Pressure at Cloud Top ;
+              standard_name = air_pressure_at_cloud_top ;
+              realm = atmos; 
+              cell_measures = area: areacella; ]"
+formule=''
+nb_note=0
+time_info="Variable instantanee"
+cell_method='area: mean time: point'
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_bp_grid=1
+outcfg_bp_levels=1
+outcfg_bp_steps=1
+name_convention_project='SAC-OURANOS'

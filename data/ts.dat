@@ -1,0 +1,30 @@
+ouralib_intro='V1.3.0'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='TG'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ ts; TG; 1.0;
+              units = K;
+              _FillValue = 1.e+20; 5;
+              long_name = Surface Temperature;
+              standard_name = surface_temperature; 
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule='TS= [somme_ponderee(Ti**4)]**0,25 ou i est chaque type de surface de chaque tuile'
+nb_note=1
+note1="Skin temperature provenant de la somme ponderee des sigma*T**4 de chaque type de surface a l'interieur de la tuile" 
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_tg_grid=1
+outcfg_tg_levels=1
+outcfg_tg_steps=1
+name_convention_project='CMIP5 CORDEX'

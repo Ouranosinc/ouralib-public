@@ -1,0 +1,31 @@
+ouralib_intro='V1.4.1'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='Y2C4'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ grassFrac; Y2C4; 0.01;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Natural Grass Fraction ;
+              standard_name = area_fraction;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule=''
+# Pas tout à fait vrai, puisque ça inclut les prairies non-naturelles aussi...
+area_type="natural_grasses"
+nb_note=1
+note1="Dans CLASS, cette categorie regroupe tout ce qui n'est pas feuillus, coniferes, cultures. Par consequent, cela inclut autant les herbes des prairies et des plaines que les herbacees, mousses et lichens de la toundra."
+time_info="Invariant "
+cell_method='area: mean where land'
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_y2c4_grid=1
+outcfg_y2c4_levels=3
+outcfg_y2c4_steps=1
+name_convention_project='CMIP5'

@@ -1,0 +1,366 @@
+#
+# DESCRIPTION
+#
+# fichier attribut_netcdf.dat
+# necessaire au programme de conversion cdf2ccc.f
+# netcdf <-> cccma.
+#
+#
+# INTRODUCTION :
+#
+# Ce fichier a ete cree dans le but de faire le lien entre l'identite d'une 
+# variable dans le format CCCma et l'identite de la meme variable dans le 
+# format netCDF. Ainsi pour une variable donnee, nous definissons le nom 
+# associe dans chacun des formats, nous definissons aussi un facteur 
+# multiplicatif et un facteur additif qui nous permettera de faire une 
+# conversion d'unite lors de la traduction d'un format a l'autre. Finalement
+# dans le cas de la traduction CCCma vers netCDF, une serie d'attributs associes 
+# a la variable peuvent etre definis. L'information associee a chacune des 
+# variables a ete structuree selon une syntaxe qui doit etre respectee.
+#
+# L'information contenue dans ce fichier n'est pas absolue et peut varier selon 
+# le contexte. Par exemple, les unites d'une variable en serie temporelle 
+# peuvent differer des unites de la moyenne temporelle. Il faut donc etre 
+# vigilant et verifier l'information avant l'usage.
+#
+# **********ATTENTION
+# Les unites de la variable en netcdf peuvent changer
+# selon l'echantillon a convertir
+# (i.e. serie aux 3 ou 6 heures, quotidienne, "monthly mean", "long term mean", etc.).
+# 
+# Il faut donc adapter les attributs (facteurs de conversion) 
+# selon le cas avec une copie locale du fichier attribut_netcdf.dat.
+#
+# Nous suggerons fortement d'utiliser un fichier attribut 
+# different qui sera adapte aux donnees a convertir.
+# (cle -attr du programme cdf2ccc.f expliquee plus loin)
+#
+# La commande ncdump 
+# (avec cle -h pour "header information" ou -c pour "coordinate variables") 
+# permet de connaitre le contenu du fichier netcdf a convertir
+# **********ATTENTION
+#
+# SYNTAXE: 
+#
+# L'ensemble de l'information associee a une variable est contenue a l'interieur
+# de deux delimiteurs. Le premier delimiteur (delimiteur d'ouverture) est defini 
+# par la chaine de caracteres "def_attriut[" et le second (delimiteur de fermeture
+# est "]". La ligne sur laquelle est defini le delimiteur d'ouverture est consacree
+# a l'identification de la variable, nous avons dans l'ordre le nom netcdf, le 
+# nom cccma, le facteur multiplicatif et le facteur additif. Les lignes 
+# subsequentes sont dediees a la definition des attributs associes a la 
+# variable. Chaque attribut est defini sur une ligne differente les uns des 
+# autres. Pour un attribut nous definissons un nom d'attribut suivi d'une ou de 
+# deux valeurs correspondantes, finalement le type de la/des valeur(s) peut etre 
+# specifie si ses valeurs ne sont pas une chaine de caracteres. Dans le cas ou la
+# valeur de l'attribut est une chaine de caractere, il est possible de ne definir 
+# qu'une valeur.
+#
+#
+#           debut
+#             |                                                     fin
+#             |                                                     |
+#             .                                                     |
+# def_attribut[ name; ccname; mult; add;                            |
+#               nom_attribut = valeur_attribut;                     |
+#               nom_attribut = valeur_attribut; N;                  .
+#               nom_attribut = valeur_attribut; valeur_attribut; N; ]
+#                            .                .                   .
+#                            |                |                   |
+#                            |                |               delimiteur 
+#                            |                |
+#                            |            delimiteur
+#                            |                  
+#                        delimiteur         
+#
+#
+# nota: Il ne faut pas mettre d'espace avant le ";".
+#       Les caracteres reserves sont "[", "]", "=" et ";", donc a ne pas 
+#       utiliser dans les chaines de caracteres.
+#
+#
+# 1-Informations a fournir:
+#
+#	     name: noms netCDF OBLIGATOIRE
+#         cccname: noms CCCma en format 4H  OBLIGATOIRE
+#            mult: facteur multiplicatif pour la conversion des unites 
+#                  netCDF->CCCma (type real) DEFAUT 1.0
+#             add: facteur additif pour la conversion des unites 
+#                  netCDF->CCCma (type real) DEFAUT 0.0
+#
+#    nom_attribut: nom de l'attribut
+# valeur_attribut: valeur associee a "nom_attribut"
+#               N: entier definissant le type de "valeur_attribut"
+#                  (2=character, 3=integer*2, 5=real*4)
+#
+# nota: conversion des unites netcdf -> cccma tel que :
+#
+#         unite(cccma) = mult*unite(netcdf)+add
+#     et
+#         unite(netcdf)= (unite(cccma)-add)/mult
+#
+# nota:
+#
+#  nom_attribut et valeur_attribut sont utilises pour conversion -> netcdf
+#
+#  Si N n'est pas specifie, le pgm considere valeur_attribut comme une 
+#  chaine de caractere.
+#
+#  Il est possible de donner deux "valeur_attribut" a un "nom_attribut" 
+#  ssi ces valeurs sont des entiers (n=3) ou des reels (n=5).
+#	
+#
+# 2-Exemple de noms d'attributs utiles pour -> netcdf :
+#
+#                 units: unite de la variable netcdf 
+#             long_name: description de la variable (i.e. fichier CONVERSION_MRCC)
+#         standard_name: nom standard de la variable selon netcdf.
+#         missing_value: valeurs manquantes
+#            _FillValue: valeurs de remplissages
+#
+# Les attributs ci-dessus ne seront pas modifies lors de la conversion -> netcdf.
+# Par exemple, les valeurs "missing_value" dans le fichier netcdf produit 
+# apparaitront exactement telles que fournies ici (aucune conversion d unites).
+#
+# Pour definir les unites NetCDF et le standard_name, 
+# il est important de se referer aux conventions CF: http://cfconventions.org/
+#
+# 3-Exemple de definition d'attributs: 
+#
+# def_attribut[ runof; rnff; 1.0; 0.0;
+#               units = kg m-2 s-1;
+#               long_name = surface runoff;
+#               standard_name = subsurface_runoff_flux;
+#               statistic = mean;
+#               missing_value = -999.0; 5; 
+#               _FillValue = -9999.0; 5;
+#               precision = 2; 3;
+#               least_significant_digit = 1; 3;
+#               unpacked_valid_range = 0.; 300.; 5; ]
+#
+#
+# Cas particulier pour GLOB global_attributes
+#---------------------------
+#
+# Par defaut, toute conversion cccma->netcdf utilisera l'information des "global_attributes"
+# inclut dans ce fichier. Il est donc important de l'adapter a votre usage.
+#
+# Une description des attributs valides pour CORDEX est faite juste avant le bloc
+# d'attributs globaux au bas de ce fichier.
+#
+#
+# INFOS :
+#
+# *- CF Compliance Checker: https://compliance.ioos.us/index.html
+#    Autres choix : https://cfconventions.org/software.html
+#
+# 1- Convention des attributs (references):
+#    http://www.cdc.noaa.gov/cdc/conventions/cdc_netcdf_standard.shtml
+#
+# 2- Conventions CF (attributs et nom standards) : http://cfconventions.org/
+#
+# 3- Variables CMIP6 : https://clipc-services.ceda.ac.uk/dreq/
+#
+# 4- information relative a CCCma (i.e. cccname, long_name et les unites CCCma) :
+#    $CLIMLIB/data/CONVERSION_MRCC
+#
+# 5- Conventions venant de CORDEX
+#    Spécifications complètes: https://zenodo.org/records/10961069
+#    Tables de vocabulaire contrôlé : https://github.com/WCRP-CORDEX/cordex-cmip6-cv
+#                                  et https://github.com/WCRP-CORDEX/cordex-cmip6-cmor-tables
+# 
+# 6- ncdump -h nom_du_fichier : fournit info a l'ecran sur l'entete du fichier netcdf
+#    
+#    ncdump -c nom_du_fichier : fournit a l'ecran valeurs des variables coordonnees
+#
+#    ncdump -v varname nom_du_fichier : fournit a l'ecran valeurs de la variable 
+#                                       varname
+#
+# AUTEUR  Guy Bergeron    juin 2003
+#
+#
+# REVISIONS :
+# Charles Gauthier et Pasal Bourgault 3 juillet 2024 : Mise à jour pour MRCC6
+# Anne Frigon 8 jan 2007 : Correction de commentaire du 5 juin 2006
+#                          de longitude_north a longitude_east
+# Anne Frigon 22 aout 2006 : Corrections d'unites pour suivre convention CF 1.0 :
+#                            http://www.cgd.ucar.edu/cms/eaton/cf-metadata/standard_name.xml
+#                             Kg/m^2/s devient kg m-2 s-1
+#                             Pascals devient Pa
+#                             m/s devient m s-1
+#                             Pa/s devient Pa s-1
+#                            Correction SNO unites errones a kg/m-2 devient kg m-2
+# Anne Frigon 5 juin 2006 : Corrections pour suivre convention CF 1.0 :
+#                            standard_name de latitude_north change pour latitude 
+#                            standard_name de longitude_east change pour longitude 
+#                            attribut global "Convention" change pour "Conventions"
+# Guy Bergeron juillet 2004: Hybrid height coordinate
+# Anne Frigon 27 juill  2004: correction de global attributs pour "global attributes"
+# Anne Frigon 8 juill  2004: correction de LAT standard_name = latitude_north et non longitude_north
+#                            Ajout commentaires sur global attributes et d'exemple attributs
+# Guy Bergeron avril 2004: modification de la syntaxe de def_attribut
+# Anne Frigon  sept  2003: corrections de div, phi, ke, mixr, qp, vort, avrt, mslp
+#
+
+
+# Note ajoutee Septembre 2012                        
+#
+# Valide pour la version MRCC5 (gemclim 3.3.2.1 et +)
+# en provenance de K. Winger
+
+1) If you look at PR coming out of GEM (the forecast model) it will be in meters (m) 
+   accumulated since the beginning of the simulation.
+2) If you look at PR coming out of an older GEMCLIM version it will be in meters (m) 
+   accumulated over the output interval (since last archive).
+3) If you look at PR coming out of the current or at least a recent GEMCLIM version 
+   it will be in meters per second (m/s) averaged over the output interval.
+
+
+
+
+
+#----------------------------------------------------------------------------------
+#
+#
+#----------------debut variables coordonnees (ne pas modifier)---------------------
+
+def_attribut[ lon; LON; 
+              units = degrees_east;
+              long_name = longitude;
+              standard_name = longitude; ]
+
+def_attribut[ lat; LAT; 
+              units = degrees_north;
+              long_name = latitude; 
+              standard_name = latitude; ]
+
+def_attribut[ xc; xc; 
+              units = m;
+              long_name = x-coordinate of polar-stereographic projection;
+              standard_name= projection_x_coordinate; ]
+
+def_attribut[ yc; yc;
+              units = m;
+              long_name = y-coordinate of polar-stereographic projection; 
+              standard_name= projection_y_coordinate; ]
+
+def_attribut[ rlon; rlon;
+             long_name = longitude in rotated pole grid;
+             units = degrees;
+             standard_name = grid_longitude; ]
+
+def_attribut[ rlat; rlat;
+             long_name = latitude in rotated pole grid;
+             units = degrees;
+             standard_name = grid_latitude; ]
+
+def_attribut[ time; time; 
+              long_name = time;
+              standard_name = time; ]  
+
+def_attribut[ height; height;
+                units = m;
+                long_name = height;
+                standard_name = height;
+                axis = Z;
+                positive = up; ]
+
+def_attribut[ level; level;
+              long_name = pressure level;
+              units = hPa;
+              standard_name = air_pressure; ]
+
+def_attribut[ tau; tau;
+              long_name = topographic dependent part of the gal-chen height coordinate;
+              standard_name = atmosphere_hybrid_height_coordinate;
+              definition = tau est egal a (1-ZGC/HTOIT); ]
+
+def_attribut[ eta; eta; 
+              long_name = top height dependent part of the gal-chen height coordinate;
+              standard_name = atmosphere_hybrid_height_coordinate; 
+              formula terms = eta: eta tau: tau ztop: htoit zsurface: h0;
+              definition = eta est egal a ZGC/HTOIT; ]
+
+def_attribut[ htoit; htoit;
+              units = m;
+              long_name = height of the top of the model;
+              standard_name=top_model_height; ]
+
+def_attribut[ h0; H0;
+              units = m;
+              long_name = height of the surface above mean sea level;
+              standard_name=height_above_mean_sea_level; ]
+
+def_attribut[ ap; AP;
+              units = Pa;
+              long_name = vertical coordinate formula term: ap(k); ]
+
+def_attribut[ b; B;
+              units = 1;
+              long_name = vertical coordinate formula term: b(k); ]
+
+def_attribut[ ps; P0; 0.01;
+              units = Pa;
+              _FillValue = 1.e+20; 5;
+              long_name = Surface Air Pressure;
+              standard_name = surface_air_pressure;
+              realm = atmos;
+              cell_measures = area: areacella; ]
+
+#----------------FIN Variables coordonnees (NE PAS MODIFIER)---------------------
+
+
+#----------------GLOBAL ATTRIBUTES (debut)-----------------------------------------
+# ATTENTION : Tous les commentaires (#) dans la section suivante doivent être
+#             supprimés avant de partir la simulation.
+#
+# CORDEX : Les attributs suivant sont requis par CORDEX. Leurs valeurs doivent
+#          être valides selon les tables du répertoire https://github.com/WCRP-CORDEX/cordex-cmip6-cv
+#          Si la simulation n'est pas destinée à être publiée via CORDEX, il est tout de même suggéré
+#          de suivre cette spécification là où raisonnable.
+# 
+#          Conventions, activity_id, license, product, project_id, source_type :  Valeurs prescrites par CORDEX.
+#          institution, institution_id, source_id: Valeurs prescrites pour Ouranos
+#          driving_source_id, driving_institution_id, driving_variant_label : Table CORDEX-CMIP6_driving_source_id.json
+#          driving_experiment_id, driving_experiment : Table CORDEX-CMIP6_driving_experiment_id.json
+#          domain, domain_id : Table CORDEX-CMIP6_domain_id.json
+#          variant_realization : 'v1-r1' normalement
+#          variant_realization_info : nécessaire si le précédent n'est pas v1-r1, Perturbated initial conditions'
+#          grid : 'Rotated-pole latitude-longitude with 0.11 degree grid spacing (AMNO11d1)' normalement
+#          mip_era : 'CMIP6' même pour ERA5.
+#          further_info_url : Lien vers la description du modèle et/ou de l'ensemble pour CORDEX
+#
+def_attribut[ global_attributes; GLOB;
+              # Généraux
+              Conventions =  CF-1.11;
+              contact = XXX.XXX@ouranos.ca;
+              creation_date = 2024-01-22;
+              # CORDEX
+              activity_id = DD;
+              domain_id = NAM-12;
+              domain = North America;
+              driving_experiment = reanalysis simulation of the recent past;
+              driving_experiment_id = evaluation;
+              driving_institution_id = ECMWF;
+              driving_source_id = ERA5;
+              driving_variant_label = r1i1p1f1;
+              further_info_url = XXX;      
+              grid = Rotated-pole latitude-longitude with 0.11 degree grid spacing (AMNO11d1);
+              institution = Ouranos Consortium, Montreal (Quebec), Canada;
+              institution_id = OURANOS;
+              license = https://cordex.org/data-access/cordex-cmip6-data/cordex-cmip6-terms-of-use;
+              mip_era = CMIP6;
+              product = model-output;
+              project_id = CORDEX;
+              source_id = CRCM6-GEM5-XX;
+              source_type = ARCM;
+              variant_realization = v1-r1;
+              # Internes
+              comment = CRCM6-GEM511 0.11 deg AMNO11d1 L56 S17-15m ERA5 30km PILSPEC PS3;
+              ouranos_experiment = Simulation pour XXX;
+              ouranos_domain_name = AMNO11d1;
+              ouranos_experiment_name = XXX;
+              ouranos_run_id = XXX OURALIB 2.2.1;
+              rcm_version_id = v511; ]
+
+#----------------GLOBAL ATTRIBUTES (fin)-------------------------------------------

@@ -1,0 +1,34 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='UQVC'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ uqint; UQVC; 1.0;
+              units = m2 s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Vertically Integrated Eastward Component of Specific Humidity Flux;
+              standard_name = integral_wrt_height_of_product_of_eastward_wind_and_specific_humidity;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+note1="vqint est une variable CMIP6 mais pas uqint."
+cell_method='area: mean time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive"
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_uqvc_grid=1
+outcfg_uqvc_levels=1
+outcfg_uqvc_steps=1
+name_convention_project="OURANOS-SAC CMIP6"
+
+
+
+
+

@@ -1,0 +1,31 @@
+{
+    "Header": {
+        "table_id": "Table 6hr",
+        "table_date": "05 April 2024",
+        "missing_value": "1e20",
+        "int_missing_value": "-999",
+        "product": "model-output",
+        "approx_interval": "0.125",
+        "mip_era": "CMIP6",
+        "Conventions": "CF-1.11"
+    },
+    "variable_entry": {
+        "prra": {
+            "frequency": "3hr",
+            "standard_name": "rainfall_flux",
+            "units": "kg m-2 s-1",
+            "cell_methods": "area: time: mean",
+            "cell_measures": "area: areacella",
+            "long_name": "Rainfall Flux",
+            "comment": "",
+            "dimensions": "longitude latitude time",
+            "out_name": "prra",
+            "type": "real",
+            "positive": "",
+            "valid_min": "",
+            "valid_max": "",
+            "ok_min_mean_abs": "",
+            "ok_max_mean_abs": ""
+        }
+    }
+}

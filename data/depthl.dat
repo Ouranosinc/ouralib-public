@@ -1,0 +1,29 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='LDEP'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ depthl; LDEP; 1.0;
+              units = m;
+              _FillValue = 1.e+20; 5;
+              long_name = Lake Depth ;
+              standard_name = depth;
+              realm = lake ;
+              cell_measures = area: areacella; ]"
+  
+formule=''
+nb_note=1
+time_info="Invariant "
+note1=" Le traitement de champs invariants est a revoir "
+cell_method='area: mean'
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_lb_grid=1
+outcfg_lb_levels=1
+outcfg_lb_steps=4
+name_convention_project='OURANOS-SAC'

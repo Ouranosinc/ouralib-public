@@ -1,0 +1,28 @@
+ouralib_intro='V2.1.1'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='SDWS'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ sdws; SDWS; 1.0;
+              units = m s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Standard deviation of turbulent surface wind speed ;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: standard_deviation'
+time_info="Écart-type-turbulence"
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_sdws_grid=1
+outcfg_sdws_levels=3
+outcfg_sdws_steps=1
+name_convention_project='OURANOS-SAC'

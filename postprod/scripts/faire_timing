@@ -1,0 +1,66 @@
+#!/bin/sh
+
+set -ae
+
+input=chunk_job.log
+
+
+#exemple....   date --date='Thu Apr 11 01:08:42 EDT 2013' +"%D %Hh%M"
+# donne comme table..		
+
+# prendre entry(E) ou modele (M)et ensuite starting ou finishing du fichier
+
+cat chunk_job.log | grep -v 'simulation starting' > chunk_job_tmp
+
+#nom simulation
+exp=`head -2 $input | tail -1 | cut -f 3 -d' ' | cut -f 1 -d'_'`
+ 
+# faire entete du fichier
+
+
+
+while [ -s chunk_job_tmp ]
+do
+    initE=' '
+    finiE=' '
+    initM=' '
+    finiM=' '
+
+   # regle: prendre la dernier date disponible
+    
+    Date=`tail -n +3 chunk_job_tmp | head -1 | cut -f 3 -d' ' | cut -f 2 -d'_' `
+    
+    EI=`grep "${exp}_${Date}_E start"  chunk_job_tmp | tail -1 | cut -f 6- -d' '`
+    if [ -n "$EI" ]
+    then
+	initE=`date  --date="$EI" +"%d/%m/%y_%Hh%M"`
+    fi
+
+    EI=`grep "${exp}_${Date}_E fini"  chunk_job_tmp | tail -1 | cut -f 6- -d' '`
+    if [ -n "$EI" ]
+    then
+	finiE=`date  --date="$EI" +"%d/%m/%y_%Hh%M"`
+    fi
+
+    EI=`grep "${exp}_${Date}_M start"  chunk_job_tmp | tail -1 | cut -f 6- -d' '`
+    if [ -n "$EI" ]
+    then
+	initM=`date  --date="$EI" +"%d/%m/%y_%Hh%M"`
+    fi
+
+    EI=`grep "${exp}_${Date}_M fini"  chunk_job_tmp | tail -1 | cut -f 6- -d' '`
+    if [ -n "$EI" ]
+    then
+	finiM=`date  --date="$EI" +"%d/%m/%y_%Hh%M"`
+    fi
+
+#   echo ${exp}_${Date} $initE $finiE $initM $finiM
+    printf "%10s  %20s  %20s  %20s  %20s \n" ${exp}_${Date} $initE $finiE $initM $finiM
+
+    cat  chunk_job_tmp | grep -v $Date > toto
+    mv toto chunk_job_tmp
+
+     
+done
+
+

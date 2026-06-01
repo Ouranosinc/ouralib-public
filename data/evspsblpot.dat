@@ -1,0 +1,30 @@
+ouralib_intro='V2.1.5'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='PETA'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ evspsblpot; PETA; 1.0;
+              units = kg m-2 s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Potential Evapotranspiration;
+              standard_name =  water_potential_evaporation_flux;
+              realm = atmos ;
+              cell_measures = area: areacella;]"
+
+
+formule=''
+nb_note=2
+note1=" "
+cell_method='area: mean where land time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive"
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_evta_grid=-1
+outcfg_evta_levels=-1
+outcfg_evta_steps=-1
+name_convention_project='CMIP5 CORDEX'

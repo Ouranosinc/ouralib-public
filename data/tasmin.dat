@@ -1,0 +1,26 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc='tsmin'
+extra_nc='statmens.py'
+analogue_rpn='T5'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ tasmin; T5; 1.0;
+              units = K;
+              _FillValue = 1.e+20; 5;
+              long_name = Daily Minimum Near-Surface Temperature;
+              standard_name = air_temperature;
+              realm = atmos;
+              cell_measures = area: areacella ;]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: mininum'
+time_info="Minimum quotidien"
+outcfg_t5_grid=-1
+outcfg_t5_levels=-1
+outcfg_t5_steps=-1
+name_convention_project='CMIP5 CORDEX'

@@ -1,0 +1,30 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='PE'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ prrp; PE; 1.0E-3;
+              units = kg m-2 s-1;
+              _FillValue = 1.e+20; 5;
+              long_name =  Refrozen Rain;
+              standard_name =  refrozen_rain;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+note1=" Cette variable correspond au gresil"
+cell_method='area: mean time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive "
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_pe_grid=1
+outcfg_pe_levels=1
+outcfg_pe_steps=1
+name_convention_project='OURANOS-SAC'

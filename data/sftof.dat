@@ -1,0 +1,27 @@
+ouralib_intro='V1.4.1'
+gem_basefile=''
+vertical_dim='2d'
+
+intrants_nc='nolklandFrac sftlaf'
+extra_nc=''
+analogue_rpn='SEA'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ sftof; SEA; 1.0;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Sea Area Fraction ;
+              standard_name = sea_area_fraction ;
+              realm = ocean; 
+              cell_measures = area: areacella; ]"
+
+formule='sftof = 100 - nolklandFrac - sftlaf '
+nb_note=1
+note1=" Les valeurs doivent etre entre 0 et 100 "
+time_info="Invariant"
+cell_method='area: mean'
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+name_convention_project='CMIP5'

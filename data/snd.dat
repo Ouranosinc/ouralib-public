@@ -1,0 +1,31 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='SD'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ snd; SD; 100.0;
+              units = m ;
+              _FillValue = 1.e+20; 5;
+              long_name = Snow Depth;
+              standard_name = surface_snow_thickness;
+              realm = land;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=3
+note1=" Les valeurs de snd sont valides ssi les variable snc > 0.0. "
+note2="Valide sur la portion land, la portion sea_ice et la portion land_ice."
+note3="Certains points, souvent adjacents a des points de glacier, peuvent atteindre des valeurs irrealistes et tres elevees de snd et doivent etre elimines de l'analyse."
+cell_method='area: mean where sfctype time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_sd_grid=1
+outcfg_sd_levels=1
+outcfg_sd_steps=1
+name_convention_project='CMIP5 CORDEX'

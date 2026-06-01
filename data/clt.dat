@@ -1,0 +1,28 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='NF'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ clt; NF; 0.01;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Total Cloud Fraction;
+              standard_name = cloud_area_fraction;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive "
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_nf_grid=1
+outcfg_nf_levels=1
+outcfg_nf_steps=3
+name_convention_project='CMIP5 CORDEX'

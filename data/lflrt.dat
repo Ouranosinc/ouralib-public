@@ -1,0 +1,29 @@
+ouralib_intro='V1.3.0'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='LBTP'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ lflrt; LBTP; 1.0;
+              units = K;
+              _FillValue = 1.e+20; 5;
+              long_name = Lake Floor Temperature;
+              realm = lake ;
+              cell_measures = area: areacella; ]"
+
+
+formule=''
+nb_note=0
+cell_method='area: mean where lake_or_inland_sea time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+ip1=-1
+
+outcfg_lbtp_grid=1
+outcfg_lbtp_levels=3
+outcfg_lbtp_steps=1
+name_convention_project='OURANOS-SAC'

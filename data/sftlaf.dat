@@ -1,0 +1,31 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='FU'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ sftlaf; FU; 0.01;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Lake Area Fraction ;
+              standard_name = area_fraction ;
+              realm = lake ;
+              cell_measures = area: areacella; ]"
+
+formule=''
+area_type="lake_and_inland_sea"
+nb_note=1
+time_info="Invariant"
+note1="Fraction de lac reellement vu par MRCC5 car elle correspond au vecteur LAKEFRAC dans la routine surface.ftn "
+cell_method='area: mean'
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_fu_grid=1
+outcfg_fu_levels=1
+outcfg_fu_steps=4
+name_convention_project='CORDEX-CMIP6'

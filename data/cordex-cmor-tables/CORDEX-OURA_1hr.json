@@ -1,0 +1,30 @@
+{
+    "Header": {
+        "table_id": "Table 1hr",
+        "table_date": "30 October 2024",
+        "missing_value": "1e20",
+        "int_missing_value": "-999",
+        "product": "model-output",
+        "approx_interval": "0.125",
+        "mip_era": "CMIP6",
+        "Conventions": "CF-1.11"
+    },
+    "variable_entry": {
+        "prfr": {
+            "frequency": "1hr",
+            "units": "kg m-2 s-1",
+            "cell_methods": "area: time: mean",
+            "cell_measures": "area: areacella",
+            "long_name": "Freezing rain Flux",
+            "comment": "",
+            "dimensions": "longitude latitude time",
+            "out_name": "prfr",
+            "type": "real",
+            "positive": "",
+            "valid_min": "",
+            "valid_max": "",
+            "ok_min_mean_abs": "",
+            "ok_max_mean_abs": ""
+        }
+    }
+}

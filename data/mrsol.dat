@@ -1,0 +1,27 @@
+ouralib_intro='V1.3.0'
+gem_basefile='pm'
+vertical_dim='ground_lev'
+
+intrants_nc='volmrsll volmrsfl'
+extra_nc='solhum'
+analogue_rpn='MLSL'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ mrsol; MLSL; 1.0;
+              units = kg m-2;
+              _FillValue = 1.e+20; 5;
+              long_name = Water Content of Soil Layer ;
+              standard_name = mass_content_of_water_in_soil_layer ;
+              realm = land;
+              cell_measures = area: areacella;  ]"
+
+formule='mrsol = densite_eau * epaisseur_corrigee * (volmrsll + volmrsfl) '
+nb_note=1
+cell_method='area: mean where land time: point'
+time_info="Variable instantanee "
+note1=" L'epaisseur corrigee ne tient compte que de la portion de la couche de sol situee au-dessus du bedrock "
+outcfg_mlsl_grid=-1
+outcfg_mlsl_levels=-1
+outcfg_mlsl_steps=-1
+name_convention_project='CMIP6'

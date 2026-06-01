@@ -1,0 +1,28 @@
+ouralib_intro='V2.1.4'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='TLRF'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ tsroof; TLRF; 1.0; 1.0;
+              units = K;
+              _FillValue = 1.e+20; 5;
+              long_name = Surface temperature of roofs;
+              standard_name = roof_surface_temperature;
+              realm = urban;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_tlrf_grid=1
+outcfg_tlrf_levels=3
+outcfg_tlrf_steps=3
+name_convention_project='TEB URB-RCC'

@@ -1,0 +1,32 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='PW'
+intrants_rpn='IE IH'
+operations_rpn='bilhum'
+
+bloc_attribut="def_attribut[ pw; PW; 1.0;
+              units = kg m-2;
+              _FillValue = 1.e+20; 5;
+              long_name = Precipitable Water;
+              standard_name = atmosphere_mass_content_of_water;
+              realm = atmos;
+              cell_measures = area: areacella; ]" 
+
+formule='pw = prw + clwvi'
+nb_note=1
+note1="Pour l'instant cette variable est calculee en format RPN mais peut tout aussi bien l'etre en netCDF a partir de la somme des de prw et clwvi "
+cell_method='area: mean time: point'
+time_info="Variable instantanee"
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_ie_grid=1
+outcfg_ie_levels=1
+outcfg_ie_steps=1
+outcfg_ih_grid=1
+outcfg_ih_levels=1
+outcfg_ih_steps=1
+name_convention_project="OURANOS-SAC"

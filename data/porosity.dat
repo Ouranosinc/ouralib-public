@@ -1,0 +1,25 @@
+ouralib_intro='V1.4.0'
+gem_basefile='pm'
+vertical_dim='ground_lev'
+
+intrants_nc='sandfrac'
+extra_nc=''
+analogue_rpn='PORO'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ porosity; PORO; 1.0;
+              units = 1 ;
+              _FillValue = 1.e+20; 5;
+              long_name = Soil Porosity ;
+              standard_name = soil_proposity ;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule='porosity=(-0.126*sandfrac+0.489)'
+nb_note=2
+note1="Les valeurs de porosity sont comprises entre 0 et 1. "
+note2="Dans CLASS, le calcul de la porosite ne tient compte que du sable (sandfrac) mais pas de l'argile (clayfrac)"
+time_info="Invariant "
+cell_method='area: mean'
+name_convention_project='CF OURANOS-SAC'

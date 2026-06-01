@@ -1,0 +1,29 @@
+ouralib_intro='V1.2'
+gem_basefile='dm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='HU'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ huss; HU; 1.0;
+              units = 1;
+              _FillValue = 1.e+20; 5;
+              long_name = Near-Surface Specific Humidity ;
+              standard_name = specific_humidity;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Height'
+coordinate=height
+zap_ip1=9637184
+outcfg_hu_grid=1
+outcfg_hu_levels=3
+outcfg_hu_steps=3
+name_convention_project='CMIP5 CORDEX'

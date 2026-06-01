@@ -1,0 +1,30 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='T9'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ tsmax; T9; 1.0;
+              units = K;
+              _FillValue = 1.e+20; 5;
+              long_name = Maximum Near-Surface Temperature;
+              standard_name = air_temperature;
+              realm = atmos;
+              cell_measures = area: areacella ;]"
+
+formule=''
+nb_note=1
+note1="Variable intermediaire utilisee pour le calcul du maximum quotidien tasmax"
+cell_method='area: mean time: maximum'
+time_info="Maximum depuis la derniere archive" 
+LEVEL='Height'
+zap_ip1=9637184
+ip1=-1
+outcfg_t9_grid=1
+outcfg_t9_levels=3
+outcfg_t9_steps=1
+name_convention_project='OURANOS-SAC'

@@ -1,0 +1,27 @@
+ouralib_intro='V1.3.0'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='LMLD'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ lmlthick; LMLD; 1.0;
+              units = m;
+              _FillValue = 1.e+20; 5;
+              long_name = Lake Mixed-Layer Thickness ;
+              realm = lake;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean where lake_or_inland_sea time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_lmld_grid=1
+outcfg_lmld_levels=3
+outcfg_lmld_steps=1
+name_convention_project='OURANOS-SAC'

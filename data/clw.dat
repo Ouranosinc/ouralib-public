@@ -1,0 +1,28 @@
+ouralib_intro='V1.4.0'
+gem_basefile='pp'
+vertical_dim='Pressure Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='QD'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ clw; QD; 1.0;
+              units = 1;
+              _FillValue = 1.e+20; 5;
+              long_name = Mass Fraction of Cloud Liquid Water;
+              standard_name = mass_fraction_of_cloud_liquid_water_in_air;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=2
+note1="Dans MRCC5, cette variable est archivee sur les niveaux de pression contrairement a CMIP5 qui demande un archivage sur les niveaux modele."
+note2="A chaque tuile de la grille et pour chaque couche atmospherique, on divise la masse d'eau de nuage sous forme liquide par la masse d'air pouvant contenir de l'eau sous toutes ses phases."
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+outcfg_qd_grid=1
+outcfg_qd_levels=5
+outcfg_qd_steps=1
+name_convention_project='CMIP5'

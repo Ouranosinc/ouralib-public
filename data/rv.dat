@@ -1,0 +1,27 @@
+ouralib_intro='V2.0'
+gem_basefile='dp'
+vertical_dim='Pressure Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='QR'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ rv; QR; 1.0;
+              units = s-1;
+              _FillValue = 1.E+20; 5;
+              long_name = relative vorticity;
+              standard_name = atmosphere_relative_vorticity;
+              realm = atmos;
+              cell_measures = area: areacella;]"
+
+formule=''
+nb_note=0
+cell_method='area: mean where air time: point'
+time_info="Variable instantanee "
+vertical_info="Un module appele par MRCC5 assure la conversion adequate entre les niveaux hybrides et les niveaux de pression" 
+outcfg_qr_grid=1
+outcfg_qr_levels=2
+outcfg_qr_steps=1
+name_convention_project='CMIP5 CORDEX'

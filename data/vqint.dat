@@ -1,0 +1,30 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='VQVC'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ vqint; VQVC; 1.0;
+              units = m2 s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Vertically Integrated Northward Component of Specific Humidity Flux;
+              standard_name = integral_wrt_height_of_product_of_northward_wind_and_specific_humidity;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+
+formule=''
+nb_note=1
+note1="vqint est CMIP6 mais non CORDEX et disparue pour CMIP7."
+cell_method='time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive"
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_vqvc_grid=1
+outcfg_vqvc_levels=1
+outcfg_vqvc_steps=1
+name_convention_project="OURANOS-SAC CMIP6"

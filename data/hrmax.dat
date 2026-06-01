@@ -1,0 +1,32 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='HRMX'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ hrmax; HRMX; 1.0;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Near-Surface Maximum Relative Humidity ;
+              standard_name = relative_humidity;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=2
+note1=" Verification faite a chaque pas de temps a l'interieur de l'intervalle d'archivage "
+note2="Variable intermediaire servant au caulcul du maximum quotidien hursmax."
+
+cell_method='area: mean time: maximum'
+time_info="Maximum entre deux archivages" 
+LEVEL='Height'
+zap_ip1=9637184
+ip1=-1
+outcfg_hrmx_grid=1
+outcfg_hrmx_levels=3
+outcfg_hrmx_steps=1
+name_convention_project='OURANOS-SAC'

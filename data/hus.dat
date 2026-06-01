@@ -1,0 +1,27 @@
+ouralib_intro='V1.2'
+gem_basefile='dp'
+vertical_dim='Pressure Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='HU'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ hus; HU; 1.0;
+              units = 1;
+              _FillValue = 1.E+20; 5;
+              long_name = Specific Humidity;
+              standard_name = specific_humidity;
+              realm = atmos;
+              cell_measures = area: areacella;]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+vertical_info="Un module appele a l'interieur de MRCC5 assure la conversion adequate entre les niveaux hybrides et les niveaux de pression" 
+outcfg_hu_grid=1
+outcfg_hu_levels=2
+outcfg_hu_steps=1
+name_convention_project='CMIP5 CORDEX'

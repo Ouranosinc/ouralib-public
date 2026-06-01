@@ -1,0 +1,28 @@
+ouralib_intro='V1.2'
+gem_basefile='dm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='P0'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ ps; P0; 0.01;
+              units = Pa;
+              _FillValue = 1.e+20; 5;
+              long_name = Surface Air Pressure;
+              standard_name = surface_air_pressure;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Hybrid Levels'
+coordinate=1
+outcfg_p0_grid=1
+outcfg_p0_levels=1
+outcfg_p0_steps=3
+name_convention_project='CMIP5 CORDEX'

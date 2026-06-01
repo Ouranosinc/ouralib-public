@@ -1,0 +1,68 @@
+#!/bin/sh
+
+
+# 
+set -ax
+
+
+eval `${CCLARGS:-cclargs_lite} -D '' $0 \
+      -cible ",,,," ",,,," "[ fichier ou repertoire a copier]" \
+      -destination ",,,," ",,,," "[repertoire ou mettre la copie]" \
+      -transit "medus.ouranos.ca" "medus.ouranos.ca" "[machine servant au transit]" \
+      -transfert "/data/climato/transfert" "/data/climato/transfert" "[repertoire sur 'transit' servant de tamp
+on]" \
+    ++ $*`
+
+
+#
+
+set -e
+
+file1=$1
+arg2=$2
+
+
+
+#etape 1, transfert sur la machine "transit"  dans le repertoire "transfert" 
+
+rsync -aruvl $cible ${transit}:$transfert
+
+
+# etape 2 transmettre a la destination finale
+
+if echo $destination | grep ':'
+then
+
+    # si oui alors y a-t-il un usager?
+    if echo $destination | grep '@'
+    then
+        usager2=`echo $destination | cut -f1 -d@`
+        partie2="-l $usager2"
+        machine2=`echo $destination | cut -f2 -d@ | cut -f1 -d:`
+        arg2=`echo $destination | cut -f2 -d@ | cut -f2 -d:` # la machine est deja trouve... pas 2 remote sur la meme ligne avec ssh
+    else
+    # pas usager
+       partie2=''
+       machine2=`echo $destination | cut -f1 -d:`
+       arg2=`echo $destination | cut -f2 -d:`           # la machine est deja trouve... pas 2 remote sur la meme ligne avec ssh
+    fi    
+else
+    
+    arg2=$destination
+
+fi
+
+#
+
+last=`basename $cible`
+
+#ssh $partie2 $machine2 rsync -aruvl $transit:$transfert/$last $arg2
+
+# le sens en haut ne marche pas
+
+ssh $transit rsync -aruvl $transfert/$last $usager2@$machine2:$arg2
+
+
+ssh $transit rm -rf $transfert/$last
+
+

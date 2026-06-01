@@ -1,0 +1,29 @@
+ouralib_intro='V2.1.1'
+gem_basefile='dm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='UV'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ sfcWind; UV; 1.94385;
+              units = m s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Near-Surface Wind Speed;
+              standard_name = wind_speed;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='areaL mean time: point'
+time_info="Variable instantanee "
+LEVEL='Height'
+coordinate=height
+zap_ip1=8488608
+outcfg_uv_grid=1
+outcfg_uv_levels=3
+outcfg_uv_steps=3
+name_convention_project='CMIP5 CORDEX'

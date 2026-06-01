@@ -1,0 +1,29 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='TN'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ tsn; TN; 1.0;
+              units = K;
+              _FillValue = 1.e+20; 5;
+              long_name = Snow Internal Temperature;
+              standard_name = temperature_in_surface_snow;
+              realm = landIce land;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean where land time: point'
+time_info="Variable instantanee "
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_tn_grid=1
+outcfg_tn_levels=1
+outcfg_tn_steps=1
+name_convention_project='CMIP5'

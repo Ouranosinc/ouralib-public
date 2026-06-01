@@ -1,0 +1,28 @@
+ouralib_intro='V1.2'
+gem_basefile='dh'
+vertical_dim='hybrid Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='TT'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ tah; TT; 1.0; -273.16; 
+              units = K;
+              _FillValue = 1.E+20; 5;
+              long_name = Air Temperature;
+              standard_name = air_temperature;
+              realm = atmos;
+              cell_measures = area: areacella;]"
+
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantannee "
+LEVEL='Hybrid Levels'
+outcfg_tt_grid=4
+outcfg_tt_levels=4
+outcfg_tt_steps=1
+name_convention_project='CMIP5 CORDEX'

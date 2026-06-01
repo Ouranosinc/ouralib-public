@@ -1,0 +1,29 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc='volmrsll volmrsfl'
+extra_nc='solhum'
+analogue_rpn='MR10'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ mrsos; MR10; 1.0;
+              units = kg m-2;
+             _FillValue = 1.e+20; 5;
+              long_name = Moisture in Upper Portion of Soil Column;
+              standard_name = mass_content_of_water_in_soil_layer;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+
+formule=' mrsos = densite_eau * epaisseur_corrigee (volmrsll(layer=1) + volmrsfl(layer=1)) '
+nb_note=2
+note1="Tient compte de l'eau liquide et solide dans la premiere couche de 10 cm dans le sol"
+time_info="Valeur instantanee"
+cell_method="area: mean where land time: point"
+note2=" L'epaisseur corrigee ne tient compte de la portion de la couche de sol situee au-dessus debrock"
+outcfg_mr10_grid=-1
+outcfg_mr10_levels=-1
+outcfg_mr10_steps=-1
+
+name_convention_project='CMIP5 CORDEX'

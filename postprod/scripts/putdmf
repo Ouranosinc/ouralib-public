@@ -1,0 +1,55 @@
+#! /bin/sh
+
+# NOM:PUTDMF
+#
+# AUTEUR: OURANOS AVRIL 2004 - HELENE COTE
+#
+# REVISIONS:
+#     OURANOS, AVRIL   2012 - Helene Cote
+#                            Remplacer le serveur rhea par le
+#                            serveur hera
+#     OURANOS, MARS    2008 - Helene Cote 
+#                            Generalise pour les serveurs SUN       
+#     OURANOS, OCTOBRE 2004 - Helene Cote
+#                          1) Ajout de la commande hostname
+#                          2) Ajout de "" et '' dans le case pour
+#                             une meilleure definition des chaines.
+#
+# DESCRIPTION: Pour ecrire un fichier (sourcefile) sur dmf (destination)
+#              provenant d'un disque en effectuant soit une commande
+#              cp ou rcp selon le serveur utilise.
+#
+# HYPOTHESE(S): 1) Les fichiers /rhea/$USER/.rhosts et /cronos/$USER/.rhosts
+#                  contiennent les 2 lignes suivantes
+#                  rhea_gb.ouranos.ca $USER
+#                  cronos_gb.ouranos.ca $USER
+#
+# APPEL:  putdmf ${sourcefile} ${destination}
+#         EX: putdmf /exec/$USER/OUTMRC /dmf1/$USER
+#         
+# ENTREE:
+#
+# SORTIE:
+#
+#-----------------------------------------------------------
+jobname=`basename $0`
+set -xa
+set -e
+sourcefile=$1
+destination=$2
+HOST=`hostname | cut -d'.' -f1`
+
+#mettre defaut
+CP=cp
+HOSTID=''
+
+#case ${HOST} in 
+#  "hera" ) CP='cp'
+#         HOSTID='' ;;
+#      *  ) CP='scp'
+#         HOSTID=hera_gb: ;;
+#esac
+
+${CP} ${sourcefile} "${HOSTID}${destination}"
+
+echo " $jobname " ' termine normalement '

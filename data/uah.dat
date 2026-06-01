@@ -1,0 +1,27 @@
+ouralib_intro='V1.2'
+gem_basefile='dh'
+vertical_dim='hybrid Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='UU'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ uah; UU; 1.94385;
+              units = m s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Eastward Near-Surface Wind;
+              standard_name = eastward_wind;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Hybrid Levels'
+outcfg_uu_grid=4
+outcfg_uu_levels=4
+outcfg_uu_steps=1
+name_convention_project='CMIP5 CORDEX'

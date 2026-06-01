@@ -1,0 +1,28 @@
+ouralib_intro='V1.5'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='BE'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ ttop; BE; 1.0;
+              units = K;
+              _FillValue = 1.e+20; 5;
+              long_name = Air Temperature at Cloud Top ;
+              standard_name = air_temperature_at_cloud_top ;
+              realm = atmos; 
+              cell_measures = area: areacella; ]"
+formule=''
+nb_note=1
+note1="Temperature de l'air au sommet du nuage le plus haut"
+time_info="Variable instantanee"
+cell_method='area: mean where cloud time: point'
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_be_grid=1
+outcfg_be_levels=1
+outcfg_be_steps=1
+name_convention_project='AERmon'

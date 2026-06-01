@@ -1,0 +1,29 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='N4'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ rsds; N4; 1.0;
+              units = W m-2;
+              _FillValue = 1.e+20; 5;
+              long_name = Surface Downwelling Shortwave Radiation;
+              standard_name = surface_downwelling_shortwave_flux_in_air;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive "
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_n4_grid=1
+outcfg_n4_levels=1
+outcfg_n4_steps=3
+name_convention_project='CMIP5 CORDEX'

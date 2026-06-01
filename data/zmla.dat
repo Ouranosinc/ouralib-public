@@ -1,0 +1,28 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='H' 
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ zmla; H; 1.0;
+              units = m;
+              _FillValue = 1.e+20; 5;
+              long_name = Height of Boundary Layer;
+              standard_name = atmosphere_boundary_layer_thickness; 
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Height'
+ip1=-1
+outcfg_h_grid=1
+outcfg_h_levels=3
+outcfg_h_steps=1
+name_convention_project='CMIP5 CORDEX'

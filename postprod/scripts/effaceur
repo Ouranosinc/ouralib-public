@@ -1,0 +1,23 @@
+#!/bin/sh
+
+
+if [ -s .job_a_effacer ] 
+ then  
+   nb_job_a_effacer=`cat .job_a_effacer | wc -l `  
+   compteur=1   
+   while [ "${compteur}" -le "${nb_job_a_effacer}" ] 
+   do
+     cat > cmd_sed_tbl_$$ <<EOF 
+${compteur}p
+EOF
+     nom_job=`cat .job_a_effacer | sed -n -f cmd_sed_tbl_$$`
+     rm ${nom_job} cmd_sed_tbl_$$
+     
+     
+     compteur=`expr \${compteur} + 1`
+   done
+  
+  rm -rf .job_a_effacer
+fi
+
+

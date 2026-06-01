@@ -1,0 +1,30 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='GL'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ sic; GL; 0.01;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Sea Ice Area Fraction;
+              standard_name = sea_ice_area_fraction;
+              realm = seaIce ocean;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+cell_method='area: mean where sea time: point'
+time_info="Variable instantanee "
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_gl_grid=1
+outcfg_gl_levels=1
+outcfg_gl_steps=1
+name_convention_project='CMIP5 CORDEX'
+note1=" Variable interpolee sur la grille MRCC5 en provenance d'un ESM ou d'une reanalyse, donc cell_measures devient areacella au lieu de areacello. "

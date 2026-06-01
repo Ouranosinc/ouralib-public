@@ -1,0 +1,28 @@
+ouralib_intro='V1.4.0'
+gem_basefile='pm'
+vertical_dim='ground_lev'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='I2'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ volmrsfl; I2; 1.0;
+              units = 1;
+              _FillValue = 1.e+20; 5;
+              long_name = Soil Layer Volumetric Frozen Water Content;
+              standard_name = volume_fraction_of_frozen_water_in_soil;
+              realm = land;
+              cell_measures = area: areacella;  ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean where land time: point'
+time_info="Variable instantanee "
+LEVEL='Soil Layers'
+outcfg_i2_grid=1
+outcfg_i2_levels=1
+outcfg_i2_steps=1
+ip1=-1
+name_convention_project='OURANOS-SAC CF'

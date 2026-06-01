@@ -1,0 +1,32 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='HRMN'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ hrmin; HRMN; 1.0;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Minimum Near-Surface Relative Humidity ;
+              standard_name = relative_humidity;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=2
+note1=" Verification faite a chaque pas de temps a l'interieur de l'intervalle de'archivage "
+note2="Variable intermediaire servant au calcul du minimum quotidien hursmin."
+
+cell_method='area: mean time: min'
+time_info="Minimum depuis la derniere archive"
+LEVEL='Height'
+zap_ip1=9637184
+ip1=-1
+outcfg_hrmn_grid=1
+outcfg_hrmn_levels=3
+outcfg_hrmn_steps=1
+name_convention_project='OURANOS-SAC'

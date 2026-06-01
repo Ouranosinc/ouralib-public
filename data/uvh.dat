@@ -1,0 +1,27 @@
+ouralib_intro='V2.1.1'
+gem_basefile='dh'
+vertical_dim='hybrid Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='UV'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ uvh; UV; 1.94385;
+              units = m s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Wind Speed on Hybrid Levels;
+              standard_name = wind_speed;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Hybrid Levels'
+outcfg_uv_grid=4
+outcfg_uv_levels=4
+outcfg_uv_steps=3
+name_convention_project='SAC'

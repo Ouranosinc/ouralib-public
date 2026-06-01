@@ -1,0 +1,27 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc='volmrsll'
+extra_nc='solhum'
+analogue_rpn='LWSO'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ mrlso; LWSO; 1.0;
+              units = kg m-2;
+             _FillValue = 1.e+20; 5;
+              long_name = Soil Liquid Water Content;
+              standard_name = soil_liquid_water_content;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+
+formule=' mrlso = somme(densite_eau * epaisseur_corrigee * volmrsll) '
+nb_note=1
+time_info="Valeur instantanee"
+cell_method="time: point"
+note1=" L'epaisseur corrigee ne tient compte que de la portion de la couche de sol sitee au-dessus du bedrock"
+outcfg_lwso_grid=-1
+outcfg_lwso_levels=-1
+outcfg_lwso_steps=-1
+name_convention_project='OURANOS-SAC'

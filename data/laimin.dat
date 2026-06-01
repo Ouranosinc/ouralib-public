@@ -1,0 +1,29 @@
+ouralib_intro='V1.5.1'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='LN'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ laimin; LN; 1.0;
+              units = 1;
+              _FillValue = 1.e+20; 5;
+              long_name = Minimum Leaf Area Index;
+              standard_name = leaf_area_index;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule=''
+nb_note=1
+note1="Requis par la fonction qui calcule l'indice foliaire LAI en absence de vegetation dynamique"
+cell_method='time: min'
+time_info="Invariant "
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_ln_grid=1
+outcfg_ln_levels=1
+outcfg_ln_steps=2
+name_convention_project='OURANOS-SAC'

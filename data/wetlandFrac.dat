@@ -1,0 +1,29 @@
+ouralib_intro='V1.4.1'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc='sandfrac'
+extra_nc='invariants'
+analogue_rpn='PEAT'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ wetlandFrac; PEAT; 1.0;
+              units = 1;
+              _FillValue = 1.e+20; 5;
+              long_name = Wetland Fraction ;
+              standard_name = area_fraction;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule='wetlandFrac=((sandfrac < 0.0 ) * 1.0).min($sdepth)'
+area_type="wetland"
+nb_note=3
+note1="Correspond a SAND=-2"
+note2="Pour la version courante de CLASS, se limite exclusivement aux sols oragniques de type tourbieres, n'inclus pas les sols forestiers d'humus."
+note3="Wetlands are areas where water covers the soil, or is present either at or near the surface of the soil all year or for varying periods of time during the year, including during the growing season."
+time_info="Invariant "
+cell_method='area: mean where land'
+LEVEL='Arbitrary Levels'
+ip1=-1
+name_convention_project='CMIP6-Emon'

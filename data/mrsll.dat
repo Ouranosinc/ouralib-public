@@ -1,0 +1,28 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='ground_lev'
+
+intrants_nc='volmrsll'
+extra_nc='solhum'
+analogue_rpn='LWSL'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ mrsll; LWSL; 1.0;
+              units = kg m-2;
+              _FillValue = 1.e+20; 5;
+              long_name = Soil Layer Liquid Water Content;
+              standard_name = liquid_water_content_of_soil_layer ;
+              realm = land;
+              cell_measures = area: areacella;  ]"
+
+formule='mrsll=densite_eau * epaisseur_corrigee * volmrsll'
+nb_note=1
+cell_method='area: mean where land time: point'
+time_info="Variable instantanee "
+LEVEL='Soil Layers'
+outcfg_lwsl_grid=-1
+outcfg_lwsl_levels=-1
+outcfg_lwsl_steps=-1
+note1=" L'epaisseur corrigee ne tient compte que de la portion de la couche de sol situee au-dessus du bedrock"
+name_convention_project='OURANOS-SAC CMIP6'

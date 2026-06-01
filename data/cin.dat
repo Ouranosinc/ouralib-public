@@ -1,0 +1,31 @@
+ouralib_intro='V2.0.1'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='CIN'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ cin; CIN; 1.0;
+              units = J kg-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Convective Inhibition ;
+              standard_name = atmosphere_convective_inhibition_wrt_surface ;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+
+formule=''
+nb_note=1
+note1=" Variable instantanee"
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+outcfg_cin_grid=1
+outcfg_cin_levels=1
+outcfg_cin_steps=1
+ip1=-1
+
+name_convention_project='OURANOS-SAC'

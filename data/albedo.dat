@@ -1,0 +1,31 @@
+ouralib_intro='V1.4.1'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='AL'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ albedo; AL; 1.0;
+              units = m;
+              _FillValue = 1.e+20; 5;
+              long_name = Albedo ;
+              standard_name = surface_albedo;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule=''
+nb_note=1
+time_info="Invariant"
+note1="Added by Olivier Asselin, sept  27 2021."
+
+cell_method='area: mean where sfctype time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_al_grid=1
+outcfg_al_levels=1
+outcfg_al_steps=1
+name_convention_project='CMIP5_fx CORDEX_fx'

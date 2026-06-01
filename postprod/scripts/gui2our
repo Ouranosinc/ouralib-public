@@ -1,0 +1,112 @@
+#!/bin/sh
+
+#
+# Ouranos
+#
+# Michel Giguere Janvier 2013
+
+# Script permettant de transferer un fichier (ou repertoire) sur une machine externe 
+# a une autre derriere notre firewall en utilisant la machine $transit qui nous appartient
+# mais qui est, elle,  visible de l'exterieur.
+
+# C'est a l'usager de verifier les permissions d'ecriture....
+
+#exemple:
+
+echo 'debut de gui2our'
+
+set -a
+
+eval `cclargs_lite -D '' \
+      -run ",,,," ",,,," "[ nom de la run ]" \
+      -cible ",,,," ",,,," "[ fichier ou repertoire a copier]" \
+      -destination ",,,," ",,,," "[repertoire ou mettre la copie]" \
+      -transit "medus" "medus" "[machine servant au transit]" \
+      -recup "/data/climato/recup" "/data/climato/recup" "[repertoire sur 'transit' servant de tampon]" \
+      -table  ",,,," ",,,," \
+    ++ $*`
+
+set -e
+
+machine2=`hostname`
+
+# 
+if echo $cible | grep '@'
+then
+
+   # si oui alors usager et machine
+    
+    usager1=`echo $cible | cut -f1 -d@`
+    partie2=`echo $cible | cut -f2 -d@`
+
+    machine1=`echo $partie2 | cut -f1 -d:`
+    autre=`echo $partie2 | cut -f2 -d:`
+    arg1=${usager1}@$machine1
+else
+    
+    arg1=$cible
+
+fi
+
+
+
+serie_edite_table.sh -run ${run} -table $table -xfert 999  -debug $debug -timing $timing
+
+
+# test special si colosse
+
+if [ "$machine1" = "colosse.clumeq.ca" -o "$machine1" = "colosse1.clumeq.ca" ]
+then
+#   deja defini si autre chose alors problemes!
+    machine1=colosse2
+else 
+
+    debutm=`echo $machine1 | cut -c 1-6`
+    if [ "$debutm" = "guilli" ]
+    then
+	echo "nous sommes sur guillimin"
+#	machine1='guillimin'
+    fi
+fi
+
+ssh $transit mkdir -pv $recup
+ssh $transit rsync -aruvl  ${usager1}@${machine1}:${autre}/$run $recup
+
+
+
+if echo $destination | grep ':'
+then
+
+    # si oui alors y a-t-il un usager?
+    if echo $destination | grep '@'
+    then
+	usager2=`echo $destination | cut -f1 -d@`
+	partie2="-l $usager2"
+	machine2=`echo $destination | cut -f2 -d@ | cut -f1 -d:`
+	arg2=`echo $destination | cut -f2 -d@ | cut -f2 -d:` # la machine est deja trouve... pas 2 remote sur la meme ligne avec ssh
+    else
+    # pas usager
+       partie2=''
+       machine2=`echo $destination | cut -f1 -d:`
+       arg2=`echo $destination | cut -f2 -d:`           # la machine est deja trouve... pas 2 remote sur la meme ligne avec ssh
+    fi    
+else
+    
+    arg2=$destination
+
+fi
+
+ssh $machine2 mkdir -pv $arg2
+ssh ${partie2} $machine2 rsync -aruvl $transit:$recup/$run $arg2
+
+echo " nous faisons: ssh $transit rm -rf $recup/$run"
+
+ssh $transit rm -rf $recup/$run
+
+echo 'menage fait'
+
+serie_edite_table.sh -run ${run} -table $table -xfert 1  -debug $debug -timing $timing
+
+echo 'termine tout'
+
+

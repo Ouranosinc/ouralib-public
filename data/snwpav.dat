@@ -1,0 +1,29 @@
+ouralib_intro='V2.1.4'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='SWRD'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ snwpav; SWRD; 1.0; 1.0;
+              units = kg m-2;
+              _FillValue = 1.e+20; 5;
+              long_name = Snow amount on pavements;
+              standard_name = pavement_surface_snow_amount; 
+              realm = urban;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+cell_method='area: mean where urban time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_swrd_grid=1
+outcfg_swrd_levels=3
+outcfg_swrd_steps=3
+name_convention_project='TEB URB-RCC'
+note1='Pas une variable du FPS urbain, mais on adopte la même syntaxe'

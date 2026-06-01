@@ -1,0 +1,45 @@
+{
+    "Header": {
+        "table_id": "Table day",
+        "table_date": "14 January 2026",
+        "missing_value": "1e20",
+        "int_missing_value": "-999",
+        "product": "model-output",
+        "mip_era": "CMIP6",
+        "Conventions": "CF-1.11"
+    },
+    "variable_entry": {
+        "hursmin" : {
+            "frequency": "day",
+            "units": "%",
+            "cell_methods": "area: mean time: minimum",
+            "cell_measures": "area: areacella",
+            "long_name": "Daily minimum Near-Surface Relative humidity",
+            "comment": "From CMIP6",
+            "dimensions": "longitude latitude time height2m",
+            "out_name": "hursmin",
+            "type": "real",
+            "positive": "",
+            "valid_min": "",
+            "valid_max": "",
+            "ok_min_mean_abs": "",
+            "ok_max_mean_abs": ""
+        },
+        "hursTasmax": {
+            "frequency": "day",
+            "units": "%",
+            "cell_methods": "area: mean time: minimum",
+            "cell_measures": "area: areacella",
+            "long_name": "Relative humidity at the time of the maximum daily temperature (instant hourly from 0Z to 23Z)",
+            "comment": "",
+            "dimensions": "longitude latitude time",
+            "out_name": "hursTasmax",
+            "type": "real",
+            "positive": "",
+            "valid_min": "",
+            "valid_max": "",
+            "ok_min_mean_abs": "",
+            "ok_max_mean_abs": ""
+        }
+    }
+}

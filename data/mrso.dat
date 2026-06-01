@@ -1,0 +1,27 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc='volmrsll volmrsfl'
+extra_nc='solhum'
+analogue_rpn='MRSO'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ mrso; MRSO; 1.0;
+              units = kg m-2;
+             _FillValue = 1.e+20; 5;
+              long_name = Total Soil Moisture Content;
+              standard_name = mass_content_of_water_in_soil;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+
+formule=' mrso = somme(densite_eau * epaisseur_corrigee* ( volmrsll + volmrsfl )) '
+nb_note=1
+time_info="Variable instantanee"
+cell_method="area: mean where land time: point"
+note1=" L'epaisseur corrigee ne tient compte que de la portion de la couche de sol situee au-dessus du bedrock"
+outcfg_mrso_grid=-1
+outcfg_mrso_levels=-1
+outcfg_mrso_steps=-1
+name_convention_project='CMIP5 CORDEX'

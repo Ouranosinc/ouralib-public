@@ -1,0 +1,32 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='BG'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ baresoilFrac; BG; 0.01;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Bare Soil Fraction;
+              standard_name = area_fraction;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+note1="Correspond a la fraction de sol nu sans neige"
+cell_method='area: mean where land time: point'
+time_info="Valeur instantanee"
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_bg_grid=1
+outcfg_bg_levels=1
+outcfg_bg_steps=1
+
+
+name_convention_project='CMIP5 CORDEX'

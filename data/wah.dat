@@ -1,0 +1,28 @@
+ouralib_intro='V1.5'
+gem_basefile='dh'
+vertical_dim='hybrid Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='WW'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ wah; WW; 0.1;
+              units = m s-1;
+              _FillValue = 1.E+20; 5;
+              long_name = Upward Air Velocity;
+              standard_name = upward_air_velocity;
+              realm = atmos;
+              cell_measures = area: areacella;]"
+
+formule=''
+nb_note=0
+cell_method='time: point'
+time_info="Variable instantanee "
+vertical_info="Un module appele par MRCC5 assure la conversion adequate entre les niveaux hybrides et les niveaux de pression" 
+LEVEL='Hybrid Levels'
+outcfg_ww_grid=1
+outcfg_ww_levels=2
+outcfg_ww_steps=1
+name_convention_project='CCMI'

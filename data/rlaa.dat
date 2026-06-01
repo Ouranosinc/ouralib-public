@@ -1,0 +1,24 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc='rls rlut'
+extra_nc='bilrad'
+analogue_rpn='RLAA'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ rlaa; RLAA; 1.0;
+              units = W m-2;
+              _FillValue = 1.e+20; 5;
+              long_name = Longwave Radiation Absorbed by Atmosphere;
+              standard_name = atmosphere_net_rate_of_absorption_of_longwave_energy;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+
+formule='rlaa = rls - rlut'
+nb_note=0
+cell_method='area: mean time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive "
+name_convention_project='OURANOS-SAC'

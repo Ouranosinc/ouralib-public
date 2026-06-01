@@ -1,0 +1,28 @@
+ouralib_intro='V1.2'
+gem_basefile='dp'
+vertical_dim='Pressure Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='VV'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ va; VV; 1.94385;
+              units = m s-1;
+              _FillValue = 1.E+20; 5;
+              long_name = Northward Wind;
+              standard_name = northward_wind;
+              realm = atmos;
+              cell_measures = area: areacella;]"
+
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+vertical_info="Un module appele par MRCC5 assure la conversion adequate entre les niveaux hybrides et les niveaux de pression" 
+outcfg_vv_grid=1
+outcfg_vv_levels=2
+outcfg_vv_steps=1
+name_convention_project='CMIP5 CORDEX'

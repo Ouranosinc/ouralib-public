@@ -1,0 +1,28 @@
+ouralib_intro='V2.1.4'
+gem_basefile='dh'
+vertical_dim='hybrid Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='QD'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ clwh; QD; 1.0;
+              units = 1;
+              _FillValue = 1.e+20; 5;
+              long_name = Mass Fraction of Cloud Liquid Water;
+              standard_name = mass_fraction_of_cloud_liquid_water_in_air;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+note1="A chaque tuile de la grille et pour chaque couche atmospherique, on divise la masse d'eau de nuage sous forme liquide par la masse d'air pouvant contenir de l'eau sous toutes ses phases."
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Hybrid Levels'
+outcfg_qd_grid=4
+outcfg_qd_levels=4
+outcfg_qd_steps=3
+name_convention_project='CMIP6'

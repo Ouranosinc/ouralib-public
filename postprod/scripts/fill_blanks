@@ -1,0 +1,46 @@
+#!/bin/sh
+
+# NOM fill_blanks
+#
+# AUTEUR :  Michel Giguere
+#
+#
+# REVISION :    Michel Giguere      Cosmetiques       Juin  1997
+#
+#
+# DESCRIPTION
+#
+# Script pour inserer des blancs a l'avant de la variable.
+# premier  argument: longueur desiree
+# deuxieme argument: nom de la variable (doit etre exportee)
+#
+# APPEL : fill_blanks 5 NI
+#
+
+
+set -e
+
+jobname=`basename $0`
+
+if [ $# -ne 2 ] 
+then
+   echo " Il faut deux clefs a l'appel de $jobname"
+   exit 10
+fi
+
+WIDTH=$1
+VALNAME=$2
+eval VAL="\$$VALNAME"
+
+cat > 1_awk_cmd <<fin
+{
+  VAL=\$1
+  printf "%${WIDTH}.${WIDTH}s\n", VAL 
+}
+fin
+
+NEWVAL="`echo $VAL | awk -f 1_awk_cmd`"
+rm  1_awk_cmd
+
+echo $VALNAME=\'"$NEWVAL"\'
+

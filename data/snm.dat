@@ -1,0 +1,29 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='MLTS'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ snm; MLTS; 1.0;
+              units = kg m-2 s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Surface Snow Melt;
+              standard_name = surface_snow_melt_flux;
+              realm = land;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=4
+cell_method='area: mean where land time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive "
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_mlts_grid=1
+outcfg_mlts_levels=1
+outcfg_mlts_steps=1
+name_convention_project='CMIP5 CORDEX'

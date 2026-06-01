@@ -1,0 +1,63 @@
+#! /bin/sh
+
+# NOM: TEST_ARG
+#
+# AUTEUR: UQAM Decembre 1996  Michel Giguere
+#
+# REVISIONS:
+#   OURANOS AVRIL 2006 - HELENE COTE
+#                        Utiliser PARAMETRES comme une variable 
+#                        plutot que comme un nom de fichier 
+#
+# DESCRIPTION:
+#       Petit fichier a etre lu pour ajuster le contenu du shell
+#       grace a des parametres d'appels.
+# 
+# Ce fichier a deux fonctions:
+#
+# a) activer les clefs que nous voulons passer avec le script
+# b) definir des nouvelles variables pour l'environnement.
+#    N.B. le fichier verifie le fichier PARAMETRES
+#
+#
+# Exemple: si appel ==> climsfc -ex NI=121 NJ=121 MODEL=/toto/tdisk
+#          et dans script on insere:    . test_arg
+#
+#	    alors  les clefs -ex seront actives dans le scripts
+#           et les variables NI,NJ et MODEL seront ajustees.
+#           N.B. Si les blancs sont importants il faut bien definir
+#                dans le fichier PARAMETRES: EX: NI='  121'
+#                test_arg ajustera la longueur des parametres
+#		 passes a l'appel automatiquement grace au contenu
+#  		 du fichier PARAMETRES.   
+#--------------------------------------------------------------------
+#SPECIAL_FILE=PARAMETRES
+SPECIAL_FILE=${PARAMETRES:-./PARAMETRES}
+
+for arg in $@ 
+do
+   case $arg in 
+       -*) set $arg ; set_opt=$arg          ;;
+      *=*) 
+	   nomvar=`echo $arg | cut -f1 -d= `   # variable a traiter
+	   eval in_nomvar="$`echo $nomvar`"    # contenu de nomvar 
+	   check_env="${in_nomvar:='NO_DEF'}"  # =NO_DEF si pas dans environ.
+
+	   if [ "$check_env" != 'NO_DEF' ]     # Variable presente dans environ
+           then 
+              comm=`echo "$nomvar"=\'"$in_nomvar"\'` # caracteres a rechercher
+              if grep "${comm}" ${SPECIAL_FILE} >/dev/null
+	      then
+	         now=`expr "$in_nomvar" : ".*" `  # longueur de la variable
+	         eval $arg
+	         eval " `fill_blanks $now $nomvar` "
+              else
+		 eval $arg
+              fi
+ 	   else
+              eval $arg
+	   fi    ;;
+        *)  ;;
+   esac
+done
+

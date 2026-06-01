@@ -1,0 +1,27 @@
+ouralib_intro='V1.2'
+gem_basefile='dm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='ME'
+intrants_rpn=''
+operations_rpn=''
+bloc_attribut="def_attribut[ orog; ME; 1.0;
+              units = m;
+              _FillValue = 1.e+20; 5;
+              long_name = Surface Altitude ;
+              standard_name = surface_altitude;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+note1="ME est la topo filtrée vue par le modèle"
+time_info="Invariant"
+cell_method="area: mean"
+LEVEL='Height'
+outcfg_me_grid=1
+outcfg_me_levels=1
+outcfg_me_steps=2
+name_convention_project='CMIP5 CORDEX'

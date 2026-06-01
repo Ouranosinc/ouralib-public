@@ -1,0 +1,31 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='CAPE'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ cape; CAPE; 1.0;
+              units = J kg-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Convective Available Potential Energy ;
+              standard_name = atmosphere_convective_available_potential_energy_wrt_surface ;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+
+formule=''
+nb_note=1
+note1=" Variable instantanee"
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+outcfg_cape_grid=1
+outcfg_cape_levels=1
+outcfg_cape_steps=1
+ip1=-1
+
+name_convention_project='OURANOS-SAC'

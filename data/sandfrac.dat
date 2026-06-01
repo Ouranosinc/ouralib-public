@@ -1,0 +1,28 @@
+ouralib_intro='V1.4.0'
+gem_basefile='pm'
+vertical_dim='ground_lev'
+
+intrants_nc='sandfrac'
+extra_nc=''
+analogue_rpn='SAND'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ sandfrac; SAND; 100.0;
+              units = 1 ;
+              _FillValue = 1.e+20; 5;
+              long_name = Sand Fraction ;
+              standard_name = volume_fraction_of_sand_in_soil;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+
+formule='where(sandfrac < 0.0) sandfrac = 0.0'
+nb_note=0
+time_info="Invariant "
+cell_method='area: mean where land time: point'
+LEVEL='Soil Layers'
+ip1=-1
+outcfg_sand_grid=1
+outcfg_sand_levels=1
+outcfg_sand_steps=4
+name_convention_project='CMIP6_fxLS3MIP_table_Efx'

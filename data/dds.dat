@@ -1,0 +1,30 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='ED'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ dds; ED; 1.0;
+              units = K;
+              _FillValue = 1.e+20; 5;
+              long_name = Near-Surface Dewpoint Depression;
+              standard_name = dew_point_depression;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+note1="Les valeurs de dds doivent toujours etre positives et ne doivent jamais exceder 40 degres. Les valeurs a l'exterieur de cette plage doivent etre retirees de l'analyse et semblent resulter d'un artefact lors de l'aggregation des contributions des divers types de surfaces"
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Height'
+zap_ip1=9637184
+ip1=-1
+outcfg_ed_grid=1
+outcfg_ed_levels=3
+outcfg_ed_steps=1
+name_convention_project='OURANOS-SAC'

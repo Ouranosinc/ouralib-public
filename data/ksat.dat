@@ -1,0 +1,24 @@
+ouralib_intro='V1.4.0'
+gem_basefile='pm'
+vertical_dim='ground_lev'
+
+intrants_nc='sandfrac'
+extra_nc='invariants'
+analogue_rpn='KSAT'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ ksat; KSAT; 1.0;
+              units = um s-1 ;
+              _FillValue = 1.e+20; 5;
+              long_name = Saturated Hydraulic Conductivity ;
+              standard_name = soil_hydraulic_conductivity_at_saturation ;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule='ksat=7.0556*exp(3.52*sandfrac-2.035)'
+nb_note=1
+note1="Attention au facteur 1e-6 avant d'utiliser ksat pour d'autres calculs "
+time_info="Invariant "
+cell_method='area: mean where land'
+name_convention_project='CMIP6_fxLS3MIP_table_Efx'

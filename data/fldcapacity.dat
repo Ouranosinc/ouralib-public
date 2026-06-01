@@ -1,0 +1,24 @@
+ouralib_intro='V1.4.0'
+gem_basefile='pm'
+vertical_dim='ground_lev'
+
+intrants_nc='porosity ksat clayfrac'
+extra_nc=''
+analogue_rpn='FCAP'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ fldcapacity; FCAP; 1.0;
+              units = % ;
+              _FillValue = 1.e+20; 5;
+              long_name = Field Capacity  ;
+              standard_name = volume_fraction_of_condensed_water_in_soil_at_field_capacity ;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule='fldcapacity=porosity * ((1.157e-09 / (ksat * 1.0e-06))^(1.0 / (3.0 + 2*(15.9*clayfrac + 2.91))))'
+nb_note=1
+note1="Les valeurs de fldcapacity sont comprises entre 0 et 100. "
+time_info="Invariant "
+cell_method='area: mean'
+name_convention_project='CMIP6_LS3MIP_table_Efx'

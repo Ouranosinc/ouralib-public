@@ -1,0 +1,33 @@
+ouralib_intro='V1.4.1'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='Y2C1'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ treeFracPrimEver; Y2C1; 0.01;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Total Primary Evergreen Tree Fraction ;
+              standard_name = area_fraction;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule=''
+area_type="primary_evergreen_trees"
+nb_note=3
+time_info="Invariant "
+note1="Agregation of model PFTs as defined in 1st priority to aid model intercomparison."
+note2="CLASS ne fait fait pas de distinction entre primary et secondary"
+note3="A primary forest is a naturally regenerated forest of native species, where there are no clearly visible indications of human activities and the ecological processes are not significantly disturbed"
+
+cell_method='area: mean where land'
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_y2c1_grid=1
+outcfg_y2c1_levels=3
+outcfg_y2c1_steps=1
+name_convention_project='CMIP5'

@@ -1,0 +1,30 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='DX'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ areacella; DX; 1.0;
+              units = m2;
+              _FillValue = 1.e+20; 5;
+              long_name = Atmosphere Grid-Cell Area;
+              standard_name = cell_area; 
+              realm = atmos land;
+              cell_measures = area: areacella; ]"
+
+
+formule=''
+nb_note=1
+note1="Le traitement des champs invariants est a revoir"
+time_info="Invariant"
+cell_method='area: sum'
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_dx_grid=1
+outcfg_dx_levels=1
+outcfg_dx_steps=4
+name_convention_project='CMIP5 CORDEX'

@@ -1,0 +1,29 @@
+ouralib_intro='V2.1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='AFSF'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ rsdsdiff; AFSF; 1.0;
+              units = W m-2;
+              _FillValue = 1.e+20; 5;
+              long_name = Surface Diffuse Downwelling Shortwave Radiation;
+              standard_name = surface_diffuse_downwelling_shortwave_flux_in_air;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive "
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_afsf_grid=1
+outcfg_afsf_levels=1
+outcfg_afsf_steps=3
+name_convention_project='CMIP6'

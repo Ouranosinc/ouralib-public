@@ -1,0 +1,27 @@
+ouralib_intro='V1.2'
+gem_basefile='dh'
+vertical_dim='hybrid Levels'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='HU'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ hush; HU; 1.0;
+              units = 1;
+              _FillValue = 1.E+20; 5;
+              long_name = Specific Humidity;
+              standard_name = specific_humidity;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Hybrid Levels'
+outcfg_hu_grid=4
+outcfg_hu_levels=4
+outcfg_hu_steps=1
+name_convention_project='CMIP5 CORDEX'

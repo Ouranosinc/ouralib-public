@@ -1,0 +1,109 @@
+#! /bin/sh
+
+set -ea
+
+# NOM : debut_fin_rpn
+#
+# AUTEUR : Michel Giguere 	Aout  2013
+#
+#  base sur le script de  Guy Bergeron 	debut_fin
+#
+# DESCRIPTION :
+#
+#    Extrait l'information pertinente a partir de INVNTRY applique sur un fichier.
+#    Le script genere une liste de variables pouvant etre mis dans l'environnement 
+#    suivante : 
+#               var   : LABEL associe a la variable contenue dans le fichiers
+#               debut : numero du premier pas de temps du fichier
+#               fin   : numero du dernier pas de temps du fichier
+#               freq  : frequence d'arcghivage
+#               nbre  : nombre d'enregistrement temporel different
+#               nivb  : valeur du niveau le plus bas
+#               nivh  : valeur du niveau le plus haut
+#               nis   : dimension selon x du tableau
+#               njs   : dimension selon y du tableau
+#               npack : facteur de compression (packing)
+#               n_enr  : nombre enregistrement (attention, si plus de 999999 devient = a ******)
+#               
+#
+# APPEL : eval "`debut_fin_rpn fichier [LABEL]`"
+#
+#               LABEL : label d'une variable. Est necessaire si il y a plus d'une 
+#                       variable dans le fichier d'entree.
+# exemple :
+#
+#   a) en sh :
+#
+#     eval "`debut_fin_rpn fichier [LABEL]`" : pour definir les variables dans le shell
+#              
+#     debut_fin_rpn fichier                  : pour voir a l'ecran les variables
+# 
+#	
+#   b) en ksh :
+#
+#     debut_fin_rpn fichier                  : pour voir a l'ecran les variables
+#
+#
+# FICHIERS D'ENTREE : fichier
+#		      
+# FICHIERS DE SORTIE : variables d'environnement definies plus haut 
+#
+#-------------------------------------------------------------------------------
+jobname=`basename $0`
+#-------------------------------------------------------------------------------
+
+if [ $# -lt 1 ] ; then
+   echo " Il faut au moins une clef a l'appel de $jobname" ; exit 10
+fi
+
+file=$1
+
+if [ ! -r ${file} ] ; then
+   echo " Probleme : ${jobname} est incapable de lire le fichier ${file}"
+   echo ' EXIT' ;   exit 1
+fi
+
+set -x
+
+if [ -n "$2" ] ; then
+   r.diag invntry $file | grep words | grep "$2" | grep -v '^0'  > dummy
+else
+   r.diag invntry $file | grep words | grep -v '^0' > dummy
+fi
+
+cat dummy | cut -c13- | awk '{print $1}' | sort -nu > time  
+cat dummy | cut -c13- | awk '{print $3,$4}' | sort -nu > level ; nlev=`cat level | wc -l`
+cat dummy | cut -c13- | head -1 > ligne
+cat dummy | cut -c1-6 | tail -1 > finale
+
+   var=`cat ligne | awk '{print $2}'`     ; eval "`fill_blanks 4 var`"
+   nis=`cat ligne | awk '{ print $5}' `   ; eval "`fill_blanks 5 nis`"
+   njs=`cat ligne | awk '{ print $6}' `   ; eval "`fill_blanks 5 njs`"
+ npack=`cat ligne | awk '{ print $8}' `   ; eval "`fill_blanks 5 npack`"
+ debut=`cat time | head -1`               ; eval "`fill_blanks 10 debut `"
+   fin=`cat time | tail -1`               ; eval "`fill_blanks 10 fin `"
+  nbre=`cat time | wc -l`                 ; eval "`fill_blanks 10 nbre `"
+
+#second=`cat time | grep -v $debut | head -1` 
+second=`cat time |  head -2 | tail -1` 
+
+
+
+  freq=`echo $second $debut | awk '{print $1 - $2}'` ; eval "`fill_blanks 5 freq `"
+  nivb=`cat level | tail -1`                         ; eval "`fill_blanks 5 nivb`"
+  nivh=`cat level | head -1`                         ; eval "`fill_blanks 5 nivh`"
+
+ n_enr=`cat finale | awk '{print $1}'`     ; eval "`fill_blanks 6 n_enr`"
+
+#attention freq si ge 100 en jours! (ou mois)  !!!
+
+
+
+
+  echo var=\'"$var"\'
+echo debut=\'"$debut"\' ; echo fin=\'"$fin"\'   ; echo nbre=\'"$nbre"\' 
+ echo freq=\'"$freq"\'  ; echo nivb=\'"$nivb"\' ; echo nivh=\'"$nivh"\' 
+  echo nis=\'"$nis"\'   ; echo njs=\'"$njs"\'   ; echo npack=\'"$npack"\'
+echo n_enr=\'"$n_enr"\'
+
+rm -f dummy time level ligne finale

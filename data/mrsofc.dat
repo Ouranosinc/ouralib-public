@@ -1,0 +1,25 @@
+ouralib_intro='V1.4.0'
+gem_basefile='pm'
+vertical_dim='ground_lev'
+
+intrants_nc='fldcapacity coeff'
+extra_nc='invariants'
+analogue_rpn='WCAP'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ mrsofc; WCAP; 1.0;
+              units = kg m-2 ;
+              _FillValue = 1.e+20; 5;
+              long_name = Capacity of Soil to Store Water  ;
+              standard_name = soil_moisture_content_at_field_capacity ;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule='mrsofc=(fldcapacity*coeff).sum($sdepth)'
+nb_note=2
+note1="Divide the total water holding capcity of all the soil in the grid cell by the land area of the grid cell "
+note2="Le calcul prend en compte la portion des couches de sol se trouvant au-dessus du bedrock." 
+time_info="Invariant "
+cell_method='area: mean where land'
+name_convention_project='CMIP5_CMOR_fx'

@@ -1,0 +1,46 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='EBQ'
+intrants_rpn='PR AV IE IH UQVC VQVC'
+operations_rpn='bilhum'
+
+bloc_attribut="def_attribut[ ebq; EBQ; 1.0;
+              units = kg m-2 s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Residual Term of Atmosphere Water Budget;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=' ebq = Precip - Evap + d(x)/dt + div(xV) '
+nb_note=2
+note1=" Dans la formule, x correspond a tous les termes d'humidite disponibles de vapeur et d'eau de nuage"
+note2="La variable ebq est definie comme etant le residuel total provenant des termes non disponibles, des erreurs d'interpolation ou de la formulation eulerienne vs lagrangienne"
+
+cell_method='area: mean time: mean'
+time_info="Moyenne sur tous les pas de temps depuis la derniere archive"
+LEVEL='Arbitrary Levels'
+ip1=-1
+
+outcfg_pr_grid=1
+outcfg_pr_levels=1
+outcfg_pr_steps=3
+outcfg_av_grid=1
+outcfg_av_levels=1
+outcfg_av_steps=1
+outcfg_ie_grid=1
+outcfg_ie_levels=1
+outcfg_ie_steps=1
+outcfg_ih_grid=1
+outcfg_ih_levels=1
+outcfg_ih_steps=1
+outcfg_uqvc_grid=1
+outcfg_uqvc_levels=1
+outcfg_uqvc_steps=1
+outcfg_vqvc_grid=1
+outcfg_vqvc_levels=1
+outcfg_vqvc_steps=1
+name_convention_project='OURANOS-SAC'

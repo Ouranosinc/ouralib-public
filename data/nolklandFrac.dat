@@ -1,0 +1,29 @@
+ouralib_intro='V1.5'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='MG'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ nolklandFrac; MG; 0.01;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Land Area Fraction Without Lakes ;
+              standard_name = no_lake_land_area_fraction ;
+              realm = atmos; 
+              cell_measures = area: areacella; ]"
+formule=''
+nb_note=1
+note1="Pourcentage de la tuile correspondant à de la terre mais sans les lacs qui servira a calculer sftlf et sftof"
+time_info="Invariant"
+cell_method='area: mean'
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_mg_grid=1
+outcfg_mg_levels=1
+outcfg_mg_steps=4
+name_convention_project='SAC-OURANOS'

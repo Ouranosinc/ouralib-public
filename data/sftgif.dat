@@ -1,0 +1,32 @@
+ouralib_intro='V1.4'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='2F'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ sftgif; 2F; 0.01;
+              units = %;
+              _FillValue = 1.e+20; 5;
+              long_name = Percentage of the Grid Cell Covered by Glacier ;
+              standard_name = land_ice_area_fraction ;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=3
+time_info="Invariant"
+note1="Fraction of grid cell covered by glacier and ice sheet (land ice) "
+note2="includes ice sheet and glacier but excludes floating ice shelves"
+note3="def C-F: Land ice means glaciers, ice-caps, grounded ice sheets resting on bedrock and floating ice-shelves."
+cell_method='area: mean'
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_2f_grid=1
+outcfg_2f_levels=1
+outcfg_2f_steps=4
+name_convention_project='CMIP6_fxLS3MIP_table_Efx'

@@ -1,0 +1,28 @@
+ouralib_intro='V2.1.4'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='UCAN'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ sfcWindcan; UCAN; 1.0; 1.94385;
+              units = m s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Near-surface wind speed in the street canyon;
+              standard_name = wind_speed_canyon; 
+              realm = urban;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=0
+cell_method='area: mean where urban time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+ip1=-1
+outcfg_ucan_grid=1
+outcfg_ucan_levels=3
+outcfg_ucan_steps=3
+name_convention_project='TEB URB-RCC'

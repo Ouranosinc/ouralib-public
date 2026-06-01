@@ -1,0 +1,30 @@
+ouralib_intro='V2.1.1'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='WGE'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ wsgs; WGE; 1.0;
+              units = m s-1;
+              _FillValue = 1.e+20; 5;
+              long_name = Wind Gust Estimate ;
+              standard_name = wind_speed_of_gust ;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+note1="CMIP6 dit wsgmax10m, mais CORDEX dit wsgsmax, on suit CORDEX avec s == 10m."
+cell_method='time: point'
+time_info="Variable instantanee "
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_wge_grid=1
+outcfg_wge_levels=3
+outcfg_wge_steps=1
+name_convention_project='OURANOS-SAC'

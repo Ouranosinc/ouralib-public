@@ -1,0 +1,30 @@
+ouralib_intro='V1.4.0'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='DPTH'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ dtb; DPTH; 1.0;
+              units = m;
+              _FillValue = 1.e+20; 5;
+              long_name = Depth to Bedrock ;
+              standard_name = bedrock_depth_below_ground_level;
+              realm = land ;
+              cell_measures = area: areacella; ]"
+  
+formule=''
+nb_note=1
+time_info="Invariant "
+note1="Correspond a la profondeur permeable totale dans CLASS"
+cell_method='area: mean'
+LEVEL='Height'
+zap_ip1=15728640
+ip1=-1
+outcfg_dpth_grid=1
+outcfg_dpth_levels=1
+outcfg_dpth_steps=4
+name_convention_project='CORDEX-CMIP6'

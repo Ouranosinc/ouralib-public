@@ -1,0 +1,28 @@
+ouralib_intro='V1.2'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='IE'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ clwvi; IE; 1.0;
+              units = kg m-2;
+              _FillValue = 1.e+20; 5;
+              long_name = Condensed Water Path;
+              standard_name = atmosphere_cloud_condensed_water_content;
+              realm = atmos;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+note1=" Cette variable permet de calculer l'eau precipitable : pw = clwvi + prw "
+cell_method='area: mean time: point'
+time_info="Variable instantanee "
+LEVEL='Arbitrary Levels'
+outcfg_ie_grid=1
+outcfg_ie_levels=1
+outcfg_ie_steps=1
+name_convention_project='CMIP5 CORDEX'

@@ -1,0 +1,29 @@
+ouralib_intro='V2.1.4'
+gem_basefile='pm'
+vertical_dim='2d'
+
+intrants_nc=''
+extra_nc=''
+analogue_rpn='T2RF'
+intrants_rpn=''
+operations_rpn=''
+
+bloc_attribut="def_attribut[ tasroof; T2RF; 1.0; 1.0;
+              units = K;
+              _FillValue = 1.e+20; 5;
+              long_name = Near-surface temperature over roofs;
+              standard_name = roof_temperature;
+              realm = urban;
+              cell_measures = area: areacella; ]"
+
+formule=''
+nb_note=1
+note1='Nécessite lactivation de loption surface_cfgs/thermal_stress'
+cell_method='area: mean where urban time: point'
+time_info="Variable instantanee "
+LEVEL='Height'
+ip1=-1
+outcfg_t2rf_grid=1
+outcfg_t2rf_levels=3
+outcfg_t2rf_steps=3
+name_convention_project='TEB URB-RCC'

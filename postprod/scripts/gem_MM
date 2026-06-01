@@ -1,0 +1,92 @@
+#! /bin/sh
+
+set -ea
+# NOM : def_MM
+#
+# AUTEUR : Guy Bergeron 	Juin  2001
+#
+# REVISIONS :
+#
+# DESCRIPTION :
+#
+#    Definie la chaine de caractere ${aaaa}_m${mm}_ a partir de date
+#
+# APPEL : def_MM date [next/prec]
+#                  date=(aaaammjjhh) : la date 
+#                  next : "flag" pour definir MM pour le mois suivant a "date"
+#                  prec : "flag" pour definir MM pour le mois precedant a "date"
+#
+#   exemple:  MM=`def_MM 1973010100`       -> MM=1973_m01_
+#             MM=`def_MM 1973010100 next`  -> MM=1973_m02_
+#             MM=`def_MM 1973010100 prec`  -> MM=1972_m12_
+#
+#   ou encore il peut etre utilise comme suit :
+#
+#            PARAMETRES.mcsw_`def_MM 1973010100` -> PARAMETRES.mcsw_1973_m01_
+#
+#
+# ENTREE : date, [next]
+#
+# SORTIE : chaine de caracteres
+#
+###########################################################################
+#------------------------------------------------------------------------------
+# Definir certaines fonctions 
+
+
+# Defini la date du mois suivant
+#   Entree   : date (aaaammjjhh)
+#   Sortie   : date du mois suivant (aaaammjjhh)
+#   appel    : mois_suivant date
+
+mois_suivant ()
+{
+  date=$1
+  aaaa=`echo $date | cut -c1-4`
+  mm=`echo $date | cut -c5-6`
+  jjhh=`echo $date | cut -c7-10`
+
+  mm=`echo $mm | awk '{printf "%02d", $1 + 1}'`
+  if [ $mm -gt 12 ] ; then
+     mm=`echo $mm | awk '{printf "%02d", $1 - 12}'`
+     aaaa=`echo $aaaa | awk '{printf "%0004d", $1 + 1}'`
+  fi
+  echo ${aaaa}${mm}${jjhh}
+}
+
+# Defini la date du mois precedant
+#   Entree   : date (aaaammjjhh)
+#   Sortie   : date du mois precedant (aaaammjjhh)
+#   appel    : mois_precedant date
+
+mois_precedant ()
+{
+  date=$1
+  aaaa=`echo $date | cut -c1-4`
+  mm=`echo $date | cut -c5-6`
+  jjhh=`echo $date | cut -c7-10`
+
+  mm=`echo $mm | awk '{printf "%02d", $1 - 1}'`
+  if [ $mm -lt 1 ] ; then
+     mm=`echo $mm | awk '{printf "%02d",  12 - $1}'`
+     aaaa=`echo $aaaa | awk '{printf "%0004d", $1 - 1}'`
+  fi
+  echo ${aaaa}${mm}${jjhh}
+}
+#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+
+if [ $# -lt 1 -a $# -gt 2  ] ; then 
+   echo " Probleme avec les cles de $jobname" ; exit 10
+fi
+
+date=$1
+flag=$2
+
+if [ "$flag" = 'next' ] ; then date=`mois_suivant $date` ; fi
+if [ "$flag" = 'prec' ] ; then date=`mois_precedant $date` ; fi
+
+aaaa=`echo $date | cut -c1-4`
+mm=`echo $date | cut -c5-6`
+
+echo ${aaaa}${mm}
